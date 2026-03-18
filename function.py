@@ -2,7 +2,6 @@ import sys
 contactList = []
 
 def createContact():
-
     class contact:
         def __init__(self, name, number, nickname):
             self.name = name
@@ -10,24 +9,21 @@ def createContact():
             self.nickname = nickname
     
     while True:
-
         print("CRIAR CONTATO".center(50, "-"))
         Cname = input("Nome do novo contato: ").replace(" ", "")
-        Cnumber = input("Número do novo contato: ").replace(" ", "")
+        Cnumber = input("Número do novo contato [11 dígitos]: ").replace(" ", "")
         Cnick = input("Apelido do novo contato [Enter para ignorar]: ")
+
         if Cnick == "":
             Cnick = "\033[3mnenhum\033[0m"
         else:
-             Cnick = Cnick.title().replace(" ", "")
+            Cnick = Cnick.title().replace(" ", "")
 
         if Cname and Cnumber and len(Cnumber) == 11:
             Cnumber = f"+55 {Cnumber[:2]} {Cnumber[2:6]}-{Cnumber[7:]}"
             break  
         else:
-            if len(Cnumber) != 11:
-                print("\nInformações inválidas [O número deve ter 11 dígitos]")
-            else:
-                print("informações inválidas\n")
+            print("informações inválidas\n")
                 
     newContact = contact(Cname, Cnumber, Cnick)
     contactList.append(newContact)
@@ -36,14 +32,12 @@ def createContact():
 
 
 def deleteContact():
-
     if not contactList:
         print("\nVocê não possui contatos em sua lista")
         print("".center(50, "-"))
 
     else:
         while True:
-
             print("EXCLUIR CONTATO".center(50, "-"))
             for i, c in enumerate(contactList, start=1):
                 print(f"Contato \033[3m{i}\033[0m: [{c.name}]")
@@ -60,7 +54,6 @@ def deleteContact():
 
 
 def newDialoge():
-    
     if not contactList:
         print("\nVocê não possui contatos em sua lista")
         print("".center(50, "-"))
@@ -79,7 +72,6 @@ def newDialoge():
     
         
 def checkContact():
-
     if not contactList:
         print("\nVocê não possui contatos em sua lista")
         print("".center(50, "-"))
